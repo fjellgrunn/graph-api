@@ -1,6 +1,7 @@
 import { check, identity, parent, type Key } from './key.js';
 import {
   compile,
+  MAX_OFFSET,
   matches,
   scalar,
   validate,
@@ -110,6 +111,14 @@ export function createGraph<C>(options: Options<C>) {
           });
         }
         const take = target.page.limit - 1;
+        // Never advertise an offset the next request cannot use. A last page
+        // at the boundary is valid, but a deeper scan needs a narrower query.
+        if (target.page.offset + take > MAX_OFFSET) {
+          check(
+            groups.every((group) => group.length <= take),
+            'BUDGET',
+          );
+        }
         const projected = await expand(
           groups.flatMap((group) => group.slice(0, take)),
           target,

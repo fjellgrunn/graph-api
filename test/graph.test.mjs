@@ -295,3 +295,18 @@ test('portable identity corpus matches the Python and Rust readers', () => {
   for (const { key, token } of valid) assert.equal(identity(key), token);
   for (const key of invalid) assert.equal(isKey(key), false);
 });
+
+test('pagination never offers a continuation beyond the offset budget', async () => {
+  const another = { ...entry, key: { ...entry.key, pk: 2 } };
+  const graph = createGraph(schema(async () => [entry, another]));
+  const q = structuredClone(shopping);
+  q.expand.entries.offset = 999999;
+  const first = await graph.query(q, context);
+  assert.equal(first.edges.entries.nextOffset, 1000000);
+  q.expand.entries.offset = first.edges.entries.nextOffset;
+  const last = await createGraph(schema(async () => [another])).query(q, context);
+  assert.equal(last.edges.entries.nextOffset, null);
+  await assert.rejects(graph.query(q, context), error('BUDGET'));
+  q.expand.entries.offset++;
+  await assert.rejects(graph.query(q, context), error('INVALID_QUERY'));
+});

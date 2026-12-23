@@ -1,4 +1,5 @@
 import { check, id, isKey, name, record, type Key } from './key.js';
+export const MAX_OFFSET = 1_000_000;
 
 export type Scalar = string | number | boolean | null;
 export interface Row {
@@ -154,7 +155,7 @@ export function compile<C>(options: Options<C>, input: unknown): { root: Key; pl
       typeof offset === 'number' &&
         Number.isSafeInteger(offset) &&
         offset >= 0 &&
-        offset <= 1000000,
+        offset <= MAX_OFFSET,
     );
     check(record(where) && record(expand));
     const filters: Record<string, Scalar> = {};

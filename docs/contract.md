@@ -60,3 +60,7 @@ bytes, query cost in storage, reader implementation bugs or time.
 GraphError codes are INVALID_QUERY, BUDGET and BAD_READER. Report the first two as generic
 client errors. Treat BAD_READER as a server contract violation. Other reader exceptions
 propagate and need a safe application error boundary.
+
+If the last permitted page would need a continuation past offset 1,000,000, the query
+fails with BUDGET. Narrow the filter or use an application-specific cursor. A final page
+with no further rows can still be read at the boundary.
