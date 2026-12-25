@@ -1,0 +1,63 @@
+{
+  "format": "fjell.agent/1",
+  "id": "graph-api",
+  "title": "Graph queries",
+  "role": "graph-api",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/graph-api",
+    "channel": "preview",
+    "version": "0.1.0-alpha.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "One screen may need owned children and separately permissioned references. A graph selection specifies the shape of that read.",
+    "skip": "A single point lookup returning a fixed view needs no graph traversal.",
+    "boundary": "A reference can point outside the owner tree. Recheck access for each target and bound expansion. This API accepts structured Fjell selections. A GraphQL request needs an application adapter."
+  },
+  "integration": {
+    "surface": [
+      "createGraph",
+      "childLocations",
+      "identity"
+    ],
+    "approach": "Define schema and readers in trusted service code. Build a fresh query scope per caller and enforce reader result shape and budgets. The service owns translation from external requests to the supported selection.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Ask for two entries and their merchant names. Make both entries refer to the same merchant and count lookups within one request.",
+    "accept": "The allowed query returns both entries in order with just the selected merchant fields. A repeated key can be reused within the authorized request.",
+    "reject": "Deny access to the merchant while allowing the entries. No hidden name, raw target body or hidden count may leak through the edge.",
+    "report": "Return the selection, visible fields and observed batch sizes for both callers."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/graph-api",
+    "revision": "ce36c5f23713b991db66c8f0d6f3bb489031636f",
+    "referenceVersion": "0.1.0-alpha.1",
+    "path": "test/graph.test.mjs",
+    "sha256": "99aa37a4b138b7a53ea168c124dffbe26509004d29e6fd3a100564d676c35a7f",
+    "url": "https://github.com/fjellgrunn/graph-api/blob/ce36c5f23713b991db66c8f0d6f3bb489031636f/test/graph.test.mjs",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test"
+    ]
+  },
+  "related": [
+    "graph-planner",
+    "schema",
+    "registry"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

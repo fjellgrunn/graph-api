@@ -22,7 +22,9 @@
     "AGENTS.md",
     "docs",
     "examples",
-    "fixtures"
+    "fixtures",
+    "FJELL_AGENT.json",
+    "agent"
   ],
   "sideEffects": false,
   "scripts": {
