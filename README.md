@@ -1,4 +1,10 @@
+[![Fjell Graph API · TypeScript. Query records and relationships.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/graph-api.jpg)](https://getfjell.com/graph.html?language=typescript)
+
+[Field guide](https://getfjell.com/graph.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-graph) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-graph-api) · [Playbook](https://github.com/fjellgrunn/graph-api/blob/ce36c5f23713b991db66c8f0d6f3bb489031636f/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell Graph API
+
+> Follow relationships in one selection. Let two purchases share one merchant, then remove permission to read the directory and compare the answers.
 
 Which merchants appear on this account’s November statement? The account owns the statement.
 The statement owns each entry. Two entries can point to the same merchant, whose identity is
