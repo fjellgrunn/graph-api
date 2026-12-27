@@ -1,26 +1,31 @@
-[![Fjell Graph API · TypeScript. Query records and relationships.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/graph-api.jpg)](https://getfjell.com/graph.html?language=typescript)
+# @fjell/graph-api · TypeScript
 
-[Field guide](https://getfjell.com/graph.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-graph) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-graph-api) · [Playbook](https://github.com/fjellgrunn/graph-api/blob/ce36c5f23713b991db66c8f0d6f3bb489031636f/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Executes a bounded field selection through application-provided readers. Follow child, parent and reference links with separate access checks.
 
-# Fjell Graph API
+[Source preview 0.1.0-alpha.1](https://github.com/fjellgrunn/graph-api/tree/ce36c5f23713b991db66c8f0d6f3bb489031636f) · [Tests](test) · [Integration checks](docs/playbooks.md)
 
-> Follow relationships in one selection. Let two purchases share one merchant, then remove permission to read the directory and compare the answers.
+## Select fields across relationships
 
-Which merchants appear on this account’s November statement? The account owns the statement.
-The statement owns each entry. Two entries can point to the same merchant, whose identity is
-independent of the account. This library lets a caller ask one question across all three edges.
+Start with an account and read entries under its statements. Follow the merchant key on each entry only if the caller can read the merchant. Keep the selected fields, the complete record and the required authorization checks separate.
 
-**TypeScript source preview** for Fjell 5. Use a checkout with Node 22 or 24. No registry release
-is required. The evaluator is a read-only JavaScript library. It accepts a JSON selection and
-calls readers you register. There is no network listener, database dependency or GraphQL server.
+**Public API** · `createGraph`, `childLocations`, `identity`
+
+## Reproduce the preview
+
+Use Node.js 22.14+ or 24 with npm. Build the preview from the selected Git revision.
 
 ```sh
+git clone https://github.com/fjellgrunn/graph-api.git
+cd graph-api
+git checkout --detach ce36c5f23713b991db66c8f0d6f3bb489031636f
 npm ci
 npm test
-npm run example
+node examples/account.mjs
 ```
 
-### Ask a question
+[API reference](https://getfjell.com/graph.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-graph) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-graph-api)
+
+## Run a selection
 
 ```js
 import { accountGraph } from './examples/readers.mjs';
@@ -51,7 +56,7 @@ read model. Never pass it to a replace operation. Only registered edges can be e
 `parent` takes the nearest location, `children` uses the full path, and `ref` resolves a
 key in `refs` through its own policy even if the source also supplied populated fields.
 
-### Connect your application
+## Connect your application
 
 See [the working readers](examples/readers.mjs), the [strict consumer](test/consumer.ts) and
 [API contract](docs/contract.md). Prefer set-based readers for a high-fan-out graph. A small
